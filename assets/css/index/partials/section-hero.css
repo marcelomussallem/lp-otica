@@ -1,0 +1,236 @@
+.hero-section {
+    height: calc(80vh - 100px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14%;
+    font-family: "Poppins", sans-serif;
+    gap: 60px;
+    background: linear-gradient(135deg,
+            var(--brand-300) 0%,
+            var(--brand-700) 50%,
+            var(--brand-300) 100%);
+    border-radius: 0 0 100px 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ícones decorativos não interceptam cliques do usuário */
+.hero-decorations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.deco-icon {
+    position: absolute;
+    color: rgba(34, 33, 33, 0.08);
+    font-size: 50px;
+}
+
+.deco-1 { top: 15%; left: 8%;   font-size: 80px; transform: rotate(-20deg); }
+.deco-2 { top: 60%; left: 5%;   font-size: 80px; transform: rotate(15deg);  }
+.deco-3 { top: 12%; left: 42%;  font-size: 80px; transform: rotate(30deg);  }
+.deco-4 { top: 70%; left: 37%;  font-size: 80px; transform: rotate(-10deg); }
+.deco-5 { top: 10%; right: 10%; font-size: 80px; transform: rotate(10deg);  }
+.deco-6 { bottom: 10%; right: 8%; font-size: 80px; transform: rotate(-25deg); }
+
+.hero-container,
+.hero-image-container {
+    flex: 1;
+}
+
+.hero-image-container {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+}
+
+.hero-image-container img {
+    width: auto;
+    height: 100%;
+    max-width: 600px;
+    object-fit: contain;
+    object-position: bottom center;
+    position: relative;
+    bottom: 0;
+}
+
+.hero-section h1 {
+    margin-bottom: 20px;
+    color: var(--text-inverse);
+    -webkit-text-stroke: 2.0px var(--text-primary);
+    font-weight: 800;
+    line-height: 1.2;
+    font-size: clamp(2.25rem, 3.5vw, 3rem);
+    paint-order: stroke; /* garante que o contorno fica por fora do preenchimento */
+}
+
+.hero-section h1 span {
+    font-family: "Poppins", sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(4.25rem, 3.5vw, 6rem);
+    color: var(--text-primary);
+    -webkit-text-stroke: 2px var(--text-inverse);
+    paint-order: stroke;
+}
+
+.hero-section p {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+}
+
+/* efeito de onda expansiva no hover usando ::before como círculo animado */
+.btn-whatsapp-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--cta-bg), var(--cta-bg-hover));
+    color: var(--cta-text);
+    padding: clamp(0.625rem, 1.3vw, 1.125rem) clamp(1.25rem, 2.8vw, 2.5rem);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    box-shadow: 0 10px 40px rgba(239, 228, 213, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-whatsapp-hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-whatsapp-hero:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-whatsapp-hero:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(239, 228, 213, 0.8);
+}
+
+.btn-whatsapp-hero i {
+    font-size: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-whatsapp-hero span {
+    position: relative;
+    z-index: 2;
+}
+
+/* desktop médio — ajusta layout que travava entre 1001px e 1285px */
+@media (min-width: 62.5625rem) and (max-width: 80.3125rem) {
+    header {
+        padding: 0 clamp(1rem, 4vw, 3rem);
+    }
+
+    .hero-section {
+        padding: 0 clamp(1rem, 4vw, 3rem);
+        gap: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    .hero-section h1 {
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
+    }
+
+    .hero-section h1 span {
+        font-size: clamp(3.5rem, 5vw, 5rem);
+        -webkit-text-stroke: 1.5px var(--text-inverse);
+    }
+
+    .hero-section p {
+        font-size: clamp(1rem, 1.2vw, 1.25rem);
+        margin-bottom: clamp(1rem, 2vw, 1.875rem);
+    }
+
+    .btn-whatsapp-hero {
+        padding: clamp(0.625rem, 1.5vw, 0.875rem) clamp(1rem, 2.5vw, 1.75rem);
+        font-size: clamp(0.875rem, 1.2vw, 1rem);
+    }
+}
+
+/* mobile e tablet até 1024px */
+@media (max-width: 62.5rem) {
+    .hero-section {
+        flex-direction: column;
+        height: auto;
+        padding: 50px 5%;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .deco-icon { font-size: 30px; }
+
+    .deco-1 { top: 5%;    left: 5%;   font-size: 55px; }
+    .deco-2 { top: 45%;   left: 3%;   font-size: 55px; }
+    .deco-3 { top: 20%;   left: 80%;  font-size: 55px; }
+    .deco-4 { top: 40%;   left: 55%;  font-size: 55px; }
+    .deco-5 { top: 3%;    right: 5%;  font-size: 55px; }
+    .deco-6 { bottom: 35%; right: 5%; font-size: 55px; }
+
+    .hero-container {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .hero-section h1 span {
+        font-size: clamp(3rem, 6vw, 4rem);
+    }
+
+    .hero-image-container {
+        display: flex;
+        align-items: flex-end;
+        position: relative;
+    }
+
+    .hero-image-container img {
+        max-width: 80%;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+        position: relative;
+        bottom: -49px; /* empurra a imagem pra encostar no rodapé da seção */
+        mask-image: linear-gradient(to top, black 92%, transparent);
+        -webkit-mask-image: linear-gradient(to top, black, black 92%, transparent);
+    }
+
+    .btn-whatsapp-hero,
+    .btn-phone-hero {
+        width: 100%;
+        justify-content: center;
+        padding: 16px 30px;
+        z-index: 1;
+    }
+
+    .btn-whatsapp-hero {
+        font-size: 17px;
+        margin-top: 1.25rem;
+    }
+
+    .btn-phone-hero {
+        font-size: 15px;
+    }
+}
